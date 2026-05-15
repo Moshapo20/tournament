@@ -12,15 +12,21 @@ import {
   buildSeedRounds,
   clearDependentMatches,
   getChampionId,
+  createEmptyTournament
 } from '../utils/tournament.js'
 import { shuffleArray } from '../utils/shuffle.js'
+import { useSearchParams } from 'react-router-dom'
 
 const RESULT_ERROR = 'Scores must be set and cannot end in a tie.'
 
 export default function Home() {
-  const [state, setState, resetState] = useTournamentStorage()
+  const [state, setState, resetState, isStorageLoading, syncToCloud] = useTournamentStorage()
   const [errors, setErrors] = useState({})
-  const [isLoading, setIsLoading] = useState(false)
+  const [isProcessing, setIsProcessing] = useState(false)
+  const [searchParams] = useSearchParams()
+  
+  const isAdmin = searchParams.get('admin') === 'true'
+  const isLoading = isStorageLoading || isProcessing
 
   const { teams, rounds, isGenerated, seedPreview, championId } = state
 
@@ -56,7 +62,7 @@ export default function Home() {
       return
     }
 
-    setIsLoading(true)
+    setIsProcessing(true)
     const previewOrder = seedPreview || shuffleArray(teams)
 
     setTimeout(() => {
@@ -70,7 +76,7 @@ export default function Home() {
         lastUpdated: new Date().toISOString(),
       }))
       setErrors({})
-      setIsLoading(false)
+      setIsProcessing(false)
     }, 800)
   }
 
@@ -247,8 +253,10 @@ export default function Home() {
           onReset={handleResetTournament}
           canGenerate={canGenerate}
           hasBracket={isGenerated}
+          onSync={(passkey) => syncToCloud(state, passkey)}
+          isAdmin={isAdmin}
         />
-        {!isGenerated && (
+        {!isGenerated && isAdmin && (
           <div className="space-y-4">
             <TeamRegistration
               teams={teams}
@@ -267,6 +275,12 @@ export default function Home() {
             )}
           </div>
         )}
+        {!isGenerated && !isAdmin && (
+          <div className="text-center p-10 glass-panel mt-10 rounded-xl max-w-xl mx-auto">
+            <h2 className="text-2xl text-frost/70">Tournament not started</h2>
+            <p className="text-frost/50 mt-2">Waiting for admin to generate the bracket...</p>
+          </div>
+        )}
         {isGenerated && rounds.length > 0 && (
           <div className="space-y-6">
             <BracketView
@@ -277,21 +291,24 @@ export default function Home() {
               onReset={handleResetMatch}
               onToggleLive={handleToggleLive}
               errors={errors}
+              isAdmin={isAdmin}
             />
-            <details className="glass-panel rounded-2xl p-4">
-              <summary className="cursor-pointer text-sm uppercase tracking-[0.3em] text-ember">
-                Edit Teams
-              </summary>
-              <div className="mt-4">
-                <TeamRegistration
-                  teams={teams}
-                  onTeamChange={(teamId, value) => updateTeam(teamId, { name: value })}
-                  onLogoChange={(teamId, value) => updateTeam(teamId, { logo: value })}
-                  seedPreview={null}
-                  showHeader={false}
-                />
-              </div>
-            </details>
+            {isAdmin && (
+              <details className="glass-panel rounded-2xl p-4">
+                <summary className="cursor-pointer text-sm uppercase tracking-[0.3em] text-ember">
+                  Edit Teams
+                </summary>
+                <div className="mt-4">
+                  <TeamRegistration
+                    teams={teams}
+                    onTeamChange={(teamId, value) => updateTeam(teamId, { name: value })}
+                    onLogoChange={(teamId, value) => updateTeam(teamId, { logo: value })}
+                    seedPreview={null}
+                    showHeader={false}
+                  />
+                </div>
+              </details>
+            )}
             <ChampionBanner champion={champion} />
           </div>
         )}

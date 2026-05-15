@@ -9,6 +9,7 @@ export default function BracketView({
   onReset,
   onToggleLive,
   errors,
+  isAdmin
 }) {
   return (
     <div className="bracket-scroll">
@@ -29,7 +30,8 @@ export default function BracketView({
                 onSave={onSave}
                 onReset={onReset}
                 onToggleLive={onToggleLive}
-                error={errors[match.id]}
+                error={errors?.[match.id]}
+                isAdmin={isAdmin}
               />
             )
           }}

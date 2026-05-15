@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useState } from 'react'
 
 export default function ControlPanel({
   onGenerate,
@@ -6,17 +7,51 @@ export default function ControlPanel({
   onReset,
   canGenerate,
   hasBracket,
+  onSync,
+  isAdmin,
 }) {
+  const [passkey, setPasskey] = useState('')
+  const [syncStatus, setSyncStatus] = useState('')
+
+  const handleSync = async () => {
+    setSyncStatus('Syncing...')
+    const success = await onSync(passkey)
+    setSyncStatus(success ? 'Synced!' : 'Failed')
+    setTimeout(() => setSyncStatus(''), 2000)
+  }
+
+  if (!isAdmin) return null
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 0.2 }}
-      className="glass-panel glow-border flex flex-wrap items-center justify-between gap-4 rounded-2xl px-4 py-4"
+      className="glass-panel glow-border flex flex-col gap-4 rounded-2xl px-4 py-4"
     >
-      <div className="text-sm text-frost/70">
-        {hasBracket ? 'Tournament live' : 'Register teams and generate the bracket'}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="text-sm text-frost/70">
+          <span className="text-ember font-bold uppercase tracking-widest mr-2">Admin Panel</span>
+          {hasBracket ? 'Tournament live' : 'Register teams and generate the bracket'}
+        </div>
+        <div className="flex flex-wrap gap-3 items-center">
+          <input 
+            type="password"
+            placeholder="Admin Passkey"
+            className="rounded-lg border border-frost/20 bg-carbon/80 px-3 py-1 text-sm text-frost outline-none focus:border-ember w-32"
+            value={passkey}
+            onChange={(e) => setPasskey(e.target.value)}
+          />
+          <button
+            type="button"
+            onClick={handleSync}
+            className="rounded-full bg-ember px-4 py-1 text-xs uppercase tracking-wider text-frost shadow-glow transition hover:bg-emberSoft"
+          >
+            {syncStatus || 'Push to Live'}
+          </button>
+        </div>
       </div>
+      
       <div className="flex flex-wrap gap-3">
         <button
           type="button"

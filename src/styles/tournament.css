@@ -1,0 +1,23 @@
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      120deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0.01) 30%,
+      rgba(255, 255, 255, 0.05) 60%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+  mix-blend-mode: screen;
+  opacity: 0.15;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 70% 10%, rgba(226, 27, 60, 0.12), transparent 45%);
+}

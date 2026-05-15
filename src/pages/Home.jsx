@@ -58,7 +58,7 @@ export default function Home() {
 
   const handleGenerate = () => {
     if (!canGenerate) {
-      setErrors((prev) => ({ ...prev, preview: 'Please enter all 16 teams.' }))
+      setErrors((prev) => ({ ...prev, preview: 'Please enter all 16 players.' }))
       return
     }
 
@@ -144,7 +144,7 @@ export default function Home() {
       if (!targetMatch.homeId || !targetMatch.awayId) {
         setErrors((prevErrors) => ({
           ...prevErrors,
-          [matchId]: 'Both teams must be assigned before saving.',
+          [matchId]: 'Both players must be assigned before saving.',
         }))
         return prev
       }
@@ -296,7 +296,7 @@ export default function Home() {
             {isAdmin && (
               <details className="glass-panel rounded-2xl p-4">
                 <summary className="cursor-pointer text-sm uppercase tracking-[0.3em] text-ember">
-                  Edit Teams
+                  Edit Players
                 </summary>
                 <div className="mt-4">
                   <TeamRegistration

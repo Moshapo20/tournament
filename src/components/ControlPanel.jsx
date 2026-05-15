@@ -32,7 +32,7 @@ export default function ControlPanel({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="text-sm text-frost/70">
           <span className="text-ember font-bold uppercase tracking-widest mr-2">Admin Panel</span>
-          {hasBracket ? 'Tournament live' : 'Register teams and generate the bracket'}
+          {hasBracket ? 'Tournament live! Kick-off!' : 'Register players and generate matches'}
         </div>
         <div className="flex flex-wrap gap-3 items-center">
           <input 
@@ -59,7 +59,7 @@ export default function ControlPanel({
           disabled={hasBracket}
           className="rounded-full border border-ember/40 px-4 py-2 text-sm uppercase tracking-wider text-frost/80 transition hover:border-ember hover:text-frost disabled:opacity-40"
         >
-          Reshuffle Teams
+          Reshuffle Players
         </button>
         <button
           type="button"

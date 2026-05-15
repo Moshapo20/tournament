@@ -12,8 +12,8 @@ export default function TeamRegistration({
       {showHeader && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg uppercase tracking-[0.2em]">Team Registration</h2>
-            <p className="text-sm text-frost/60">Enter all 16 teams before generating.</p>
+            <h2 className="font-display text-lg uppercase tracking-[0.2em]">Player Registration</h2>
+            <p className="text-sm text-frost/60">Enter all 16 players/clubs before kick-off.</p>
           </div>
           <div className="text-xs uppercase tracking-[0.3em] text-ember">Top 16</div>
         </div>
@@ -39,7 +39,7 @@ export default function TeamRegistration({
                   type="text"
                   value={team.name}
                   onChange={(event) => onTeamChange(team.id, event.target.value)}
-                  placeholder="Team name"
+                  placeholder="Player / Club name"
                   className="w-full rounded-lg border border-frost/10 bg-ink/60 px-3 py-2 text-sm text-frost outline-none transition focus:border-ember"
                 />
                 <input
